@@ -1,0 +1,47 @@
+# Maintainer: Pedro Adami <https://github.com/pedroadami/quotula-releases>
+pkgname=quotula-bin
+pkgver=0.13.1
+pkgrel=1
+pkgdesc='AI quota monitor for Claude Code, Codex and Antigravity (system tray)'
+arch=('x86_64')
+url='https://github.com/pedroadami/quotula-releases'
+license=('LicenseRef-Quotula-freeware')
+depends=('glibc' 'fontconfig' 'libx11' 'libice' 'libsm' 'icu')
+optdepends=('libnotify: desktop notifications')
+provides=('quotula')
+conflicts=('quotula')
+options=('!strip')
+noextract=('quotula-linux-x64.zip')
+source=("quotula-linux-x64-${pkgver}.zip::${url}/releases/download/v${pkgver}/quotula-linux-x64.zip" 'LICENSE')
+sha256sums=('7b90b32c918d6250aab84e5517371d2ec949ab997806f7d14b5ef1410ab67ebc' '6578fc30bc99faa59b08293a59940e3898e9b4cf11efdf27eab11516ffdc1477')
+
+package() {
+    install -dm755 "$pkgdir/opt/quotula"
+    bsdtar -xf "$srcdir/quotula-linux-x64-${pkgver}.zip" -C "$pkgdir/opt/quotula"
+    # Updates come from pacman, not the built-in updater.
+    rm -f "$pkgdir/opt/quotula/apply-update.sh"
+    chmod 755 "$pkgdir/opt/quotula/Quotula.Linux"
+
+    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+    install -dm755 "$pkgdir/usr/bin"
+    ln -s /opt/quotula/Quotula.Linux "$pkgdir/usr/bin/quotula"
+
+    for s in 128 64 32; do
+        install -Dm644 "$pkgdir/opt/quotula/assets/quotula-icon-$s.png" \
+            "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/quotula.png"
+    done
+
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/quotula.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Quotula
+Comment=AI quota monitor for Claude Code, Codex, and Antigravity
+Exec=/usr/bin/quotula
+Icon=quotula
+Terminal=false
+Categories=Utility;Development;
+StartupNotify=false
+StartupWMClass=Quotula.Linux
+DESKTOP
+}
