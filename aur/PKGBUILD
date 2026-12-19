@@ -1,6 +1,6 @@
 # Maintainer: Pedro Adami <https://github.com/pedroadami/quotula-releases>
 pkgname=quotula-bin
-pkgver=0.13.1
+pkgver=0.13.2
 pkgrel=1
 pkgdesc='AI quota monitor for Claude Code, Codex and Antigravity (system tray)'
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('quotula')
 options=('!strip')
 noextract=('quotula-linux-x64.zip')
 source=("quotula-linux-x64-${pkgver}.zip::${url}/releases/download/v${pkgver}/quotula-linux-x64.zip" 'LICENSE')
-sha256sums=('7b90b32c918d6250aab84e5517371d2ec949ab997806f7d14b5ef1410ab67ebc' '6578fc30bc99faa59b08293a59940e3898e9b4cf11efdf27eab11516ffdc1477')
+sha256sums=('25ac13d9db93eaed6e60b9ef8ea63c5c3c05a769e60fe808c2db5ab6c1e47123' '6578fc30bc99faa59b08293a59940e3898e9b4cf11efdf27eab11516ffdc1477')
 
 package() {
     install -dm755 "$pkgdir/opt/quotula"
