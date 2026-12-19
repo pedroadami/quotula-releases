@@ -1,6 +1,6 @@
 pkgbase = quotula-bin
 	pkgdesc = AI quota monitor for Claude Code, Codex and Antigravity (system tray)
-	pkgver = 0.13.2
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/pedroadami/quotula-releases
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = quotula-bin
 	conflicts = quotula
 	noextract = quotula-linux-x64.zip
 	options = !strip
-	source = quotula-linux-x64-0.13.2.zip::https://github.com/pedroadami/quotula-releases/releases/download/v0.13.2/quotula-linux-x64.zip
+	source = quotula-linux-x64-0.14.0.zip::https://github.com/pedroadami/quotula-releases/releases/download/v0.14.0/quotula-linux-x64.zip
 	source = LICENSE
-	sha256sums = 25ac13d9db93eaed6e60b9ef8ea63c5c3c05a769e60fe808c2db5ab6c1e47123
+	sha256sums = a427b07ef8ea9aebaac37f1ff34b9309f9382cf91aac153b4bc58d5f315d8974
 	sha256sums = 6578fc30bc99faa59b08293a59940e3898e9b4cf11efdf27eab11516ffdc1477
 
 pkgname = quotula-bin
